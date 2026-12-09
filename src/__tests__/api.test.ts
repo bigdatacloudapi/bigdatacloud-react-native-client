@@ -66,7 +66,7 @@ describe('fetchReverseGeocode', () => {
     await expect(
       fetchReverseGeocode(-34.9285, 138.6007, 'en')
     ).rejects.toThrow(
-      'BigDataCloud API error 402: Your IP has been banned for violating the Fair Use Policy'
+      'BigDataCloud API error 402: Your IP has been temporarily banned for violating the Fair Use Policy'
     );
   });
 

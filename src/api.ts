@@ -21,9 +21,9 @@ export async function fetchReverseGeocode(
   if (!res.ok) {
     if (res.status === 402) {
       throw new Error(
-        'BigDataCloud API error 402: Your IP has been banned for violating the Fair Use Policy. ' +
+        'BigDataCloud API error 402: Your IP has been temporarily banned for violating the Fair Use Policy. ' +
         'Only live, real-time device coordinates are permitted. ' +
-        'See https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis'
+        'See https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api'
       );
     }
     const body = await res.text();

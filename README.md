@@ -25,6 +25,8 @@ npm install @react-native-community/geolocation
 
 ## Permissions
 
+**Note:** `useReverseGeocode()` requests location permission when the component mounts. Only render it where prompting the user is appropriate.
+
 ### Expo (`app.json`)
 ```json
 {
@@ -135,16 +137,16 @@ if (error) {
 }
 ```
 
-**HTTP 402** means your IP has been banned for violating the [Fair Use Policy](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis). This occurs when:
+**HTTP 402** means your IP has been temporarily banned for violating the [Fair Use Policy](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api). This occurs when:
 - Pre-stored or cached coordinates are sent
 - Requests originate from a server instead of a device
 - The API is used to geocode coordinates you already have
 
 ## Fair Use Policy
 
-This library uses BigDataCloud's free client-side reverse geocoding API. They resolve the current device's real-time GPS location only. See the [Fair Use Policy](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis).
+This library uses BigDataCloud's free client-side reverse geocoding API. They resolve the current device's real-time GPS location only. See the [Fair Use Policy](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api).
 
-**Client-side use only.** For server-side geocoding or to geocode coordinates you already have, use BigDataCloud's [keyed Reverse Geocoding API](https://www.bigdatacloud.com/docs/api/free-reverse-geocode-to-city-api) or [official SDKs](https://www.bigdatacloud.com/docs/sdks).
+**Client-side use only.** For server-side geocoding or to geocode coordinates you already have, use BigDataCloud's [Reverse Geocoding API](https://www.bigdatacloud.com/docs/reverse-geocoding/reverse-geocode-to-city-api) (includes 50,000 free queries per month) or [official SDKs](https://www.bigdatacloud.com/docs/sdks).
 
 Key rules enforced by this library:
 - Requests fresh device location (`maximumAge: 0`)
@@ -161,7 +163,7 @@ The library itself does not log or store coordinates on the device.
 ## Documentation
 
 - [Free Reverse Geocode to City API](https://www.bigdatacloud.com/docs/api/free-reverse-geocode-to-city-api)
-- [Fair Use Policy](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis)
+- [Fair Use Policy](https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-reverse-geocoding-api)
 - [BigDataCloud SDKs](https://www.bigdatacloud.com/docs/sdks)
 
 ## License

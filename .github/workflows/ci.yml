@@ -12,7 +12,7 @@ jobs:
     
     strategy:
       matrix:
-        node-version: [18.x, 20.x]
+        node-version: [22.x, 24.x]
     
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
           cache: 'npm'
       
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci
       
       - name: Run linter (typecheck)
         run: npm run lint
@@ -38,7 +38,8 @@ jobs:
       - name: Verify package contents
         run: |
           npm pack --dry-run
-          # Verify dist/index.js and dist/index.d.ts are in the tarball
+          # Verify dist/index.js, dist/index.mjs and dist/index.d.ts are in the tarball
           npm pack --dry-run 2>&1 | grep -q "dist/index.js" || (echo "Missing dist/index.js in tarball" && exit 1)
+          npm pack --dry-run 2>&1 | grep -q "dist/index.mjs" || (echo "Missing dist/index.mjs in tarball" && exit 1)
           npm pack --dry-run 2>&1 | grep -q "dist/index.d.ts" || (echo "Missing dist/index.d.ts in tarball" && exit 1)
-          echo "✓ Package tarball contains dist/index.js and dist/index.d.ts"
+          echo "✓ Package tarball contains dist/index.js, dist/index.mjs and dist/index.d.ts"
