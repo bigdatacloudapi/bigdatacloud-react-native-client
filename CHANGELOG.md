@@ -6,7 +6,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.0.1] - 2026-12-09 (Unreleased)
+## [1.0.1] - 2026-12-09
 
 ### Fixed
 - **Package build**: Added `prepublishOnly` script to build the package before publishing. The 1.0.0 tarball was broken (contained only `src/` while `main` pointed to `dist/index.js`).
@@ -18,13 +18,20 @@ This project follows [Semantic Versioning](https://semver.org/).
   - Made `adminLevel` optional in `AdministrativeArea` (informative items don't have it)
 - **Dynamic import**: Replaced `new Function()` dynamic import of `expo-location` with a static optional `require()` pattern that works with Metro bundler and Expo.
 - **Lockfile**: Regenerated `package-lock.json` to fix peer dependency conflicts that prevented `npm ci` from working.
-- **Error handling**: Added specific error message for HTTP 402 (Fair Use Policy violation / IP ban) with link to policy.
+- **Error handling**: Added specific error message for HTTP 402 (Fair Use Policy violation / temporary IP ban) with link to policy.
+- **Unmount guard**: Added cleanup to prevent state updates after component unmount in `useReverseGeocode` hook.
+
+### Added
+- **Exports map**: Added package.json `exports` field for proper module resolution.
+- **Optional peer dependency**: Added `@react-native-community/geolocation` as optional peer dependency for bare React Native users.
 
 ### Removed
 - **Roaming detection**: Removed `useAmIRoaming()` hook and all roaming-related code per product requirements.
 
 ### Changed
 - **Package files**: Removed `src/` from published tarball (only `dist/` is needed).
+- **Build output**: Changed to CommonJS-only build for better React Native and Metro bundler compatibility.
+- **Peer dependencies**: Tightened to tested versions (React >=18, React Native >=0.76, expo-location >=17).
 - **README**: Rewritten in Australian English with correct API documentation, Fair Use Policy requirements, and proper error handling examples.
 - **Tests**: Added comprehensive unit tests with recorded fixtures. Tests do not hit the live API.
 

@@ -7,6 +7,8 @@ Official React Native client for BigDataCloud's free reverse geocoding API.
 
 **No API key required.** Works with Expo and bare React Native.
 
+**Requirements**: React ≥18, React Native ≥0.76, expo-location ≥17 (optional).
+
 ## Installation
 
 ```bash
