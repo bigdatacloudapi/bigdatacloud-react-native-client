@@ -6,22 +6,26 @@ export type AccuracyLevel = 'FINE' | 'COARSE' | 'IP_BASED';
 
 /** Response from the free reverse geocoding endpoint. */
 export interface ReverseGeocodeResponse {
-  city: string;
-  /** Locality name (localityName in JSON). */
-  localityName: string;
-  postcode: string;
-  plusCode: string;
-  principalSubdivision: string;
-  principalSubdivisionCode: string;
+  latitude: number;
+  longitude: number;
+  lookupSource: string;
+  localityLanguageRequested: string;
+  continent: string;
+  continentCode: string;
   countryName: string;
   /** ISO 3166-1 alpha-2 country code. */
   countryCode: string;
-  continent: string;
-  continentCode: string;
-  isEuropeanUnion: boolean;
+  principalSubdivision: string;
+  principalSubdivisionCode: string;
+  city: string;
+  locality: string;
+  postcode?: string;
+  plusCode?: string;
   localityInfo: LocalityInfo;
-  latitude: number;
-  longitude: number;
+  /** US only. */
+  fips?: string;
+  /** Canada only. */
+  csdCode?: string;
 }
 
 export interface LocalityInfo {
@@ -34,20 +38,8 @@ export interface AdministrativeArea {
   description: string;
   isoName?: string;
   isoCode?: string;
-  adminLevel: number;
+  adminLevel?: number;
   order: number;
-}
-
-/** Response from the am-i-roaming endpoint. */
-export interface RoamingResponse {
-  /** True when the IP-detected country differs from the SIM's registered country. */
-  isRoaming?: boolean;
-  /** Country code detected from the caller's IP. */
-  roamingCountryCode?: string;
-  roamingCountryName?: string;
-  /** Country code where the SIM is registered. */
-  simRegisteredCountryCode?: string;
-  simRegisteredCountryName?: string;
 }
 
 /** A geocoding result with the accuracy level of the location used. */
@@ -67,10 +59,3 @@ export interface UseReverseGeocodeState {
   refresh: () => void;
 }
 
-/** Hook state returned by useAmIRoaming. */
-export interface UseAmIRoamingState {
-  data: RoamingResponse | null;
-  loading: boolean;
-  error: Error | null;
-  refresh: () => void;
-}

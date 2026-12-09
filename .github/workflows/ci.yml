@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      
+      - name: Run linter (typecheck)
+        run: npm run lint
+      
+      - name: Run tests
+        run: npm test
+      
+      - name: Build
+        run: npm run build
+      
+      - name: Verify package contents
+        run: |
+          npm pack --dry-run
+          # Verify dist/index.js and dist/index.d.ts are in the tarball
+          npm pack --dry-run 2>&1 | grep -q "dist/index.js" || (echo "Missing dist/index.js in tarball" && exit 1)
+          npm pack --dry-run 2>&1 | grep -q "dist/index.d.ts" || (echo "Missing dist/index.d.ts in tarball" && exit 1)
+          echo "✓ Package tarball contains dist/index.js and dist/index.d.ts"

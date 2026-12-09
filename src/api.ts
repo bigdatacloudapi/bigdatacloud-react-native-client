@@ -1,4 +1,4 @@
-import type { ReverseGeocodeResponse, RoamingResponse } from './types';
+import type { ReverseGeocodeResponse } from './types';
 
 const BASE_URL = 'https://api.bigdatacloud.net/data/';
 
@@ -19,16 +19,13 @@ export async function fetchReverseGeocode(
   }
   const res = await fetch(`${BASE_URL}reverse-geocode-client?${params}`);
   if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`BigDataCloud API error ${res.status}: ${body}`);
-  }
-  return res.json();
-}
-
-/** Call the am-i-roaming endpoint. No location permission required. */
-export async function fetchAmIRoaming(): Promise<RoamingResponse> {
-  const res = await fetch(`${BASE_URL}am-i-roaming`);
-  if (!res.ok) {
+    if (res.status === 402) {
+      throw new Error(
+        'BigDataCloud API error 402: Your IP has been banned for violating the Fair Use Policy. ' +
+        'Only live, real-time device coordinates are permitted. ' +
+        'See https://www.bigdatacloud.com/docs/article/fair-use-policy-for-free-client-side-apis'
+      );
+    }
     const body = await res.text();
     throw new Error(`BigDataCloud API error ${res.status}: ${body}`);
   }
