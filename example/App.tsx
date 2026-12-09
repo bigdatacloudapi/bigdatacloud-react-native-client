@@ -6,18 +6,17 @@
  *
  * Only real-time device coordinates are passed to the API.
  * Pre-stored, cached or externally-sourced coordinates are NOT permitted
- * and will result in a 402 error and IP ban.
+ * and will result in a 402 error and temporary IP ban.
  */
 import React from 'react';
 import {
   View, Text, TouchableOpacity, ActivityIndicator,
   StyleSheet, SafeAreaView,
 } from 'react-native';
-import { useReverseGeocode, useAmIRoaming } from '@bigdatacloudapi/react-native-client';
+import { useReverseGeocode } from '@bigdatacloudapi/react-native-client';
 
 export default function App() {
   const { data, loading, error, accuracy, refresh } = useReverseGeocode('en');
-  const roaming = useAmIRoaming();
 
   // Always tell the user what accuracy level is in use — never silently use IP-based
   const accuracyLabel = {
@@ -47,17 +46,6 @@ export default function App() {
       <TouchableOpacity style={styles.button} onPress={refresh}>
         <Text style={styles.buttonText}>Refresh Location</Text>
       </TouchableOpacity>
-
-      {/* Roaming detection */}
-      {!roaming.loading && roaming.data && (
-        <View style={styles.roaming}>
-          <Text style={styles.roamingText}>
-            {roaming.data.isRoaming
-              ? `Roaming in ${roaming.data.roamingCountryName}`
-              : 'Not roaming'}
-          </Text>
-        </View>
-      )}
     </SafeAreaView>
   );
 }
@@ -71,7 +59,5 @@ const styles = StyleSheet.create({
   accuracy: { fontSize: 13, color: '#d16a35', marginTop: 12 },
   button: { backgroundColor: '#d16a35', borderRadius: 10, paddingHorizontal: 24, paddingVertical: 12 },
   buttonText: { color: '#fff', fontWeight: '600', fontSize: 15 },
-  roaming: { marginTop: 16, padding: 12, backgroundColor: '#fff', borderRadius: 8 },
-  roamingText: { fontSize: 14, color: '#3f3f46' },
   error: { color: '#ef4444', marginBottom: 16 },
 });

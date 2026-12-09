@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { fetchReverseGeocode } from './api';
 import { getLiveLocation, accuracyLevel } from './location';
 import type { UseReverseGeocodeState, AccuracyLevel } from './types';
@@ -39,8 +39,10 @@ export function useReverseGeocode(localityLanguage = 'en'): UseReverseGeocodeSta
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   const [acc, setAcc] = useState<AccuracyLevel | null>(null);
+  const mountedRef = useRef(true);
 
   const detect = useCallback(async () => {
+    if (!mountedRef.current) return;
     setLoading(true);
     setError(null);
     try {
@@ -60,16 +62,25 @@ export function useReverseGeocode(localityLanguage = 'en'): UseReverseGeocodeSta
       }
 
       const response = await fetchReverseGeocode(lat, lng, localityLanguage);
+      if (!mountedRef.current) return;
       setAcc(level);
       setData({ response, accuracy: level });
     } catch (err) {
+      if (!mountedRef.current) return;
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
+      if (!mountedRef.current) return;
       setLoading(false);
     }
   }, [localityLanguage]);
 
-  useEffect(() => { detect(); }, [detect]);
+  useEffect(() => {
+    mountedRef.current = true;
+    detect();
+    return () => {
+      mountedRef.current = false;
+    };
+  }, [detect]);
 
   return { data, loading, error, accuracy: acc, refresh: detect };
 }
