@@ -152,6 +152,10 @@ Key rules enforced by this library:
 - Falls back to IP geolocation when location permission is denied
 - Does not cache or store coordinates
 
+## Privacy
+
+Requests to this free endpoint carry no API key, so BigDataCloud cannot link them to any app, website or person. BigDataCloud does not log requests in full; it keeps only limited samples of request data for service monitoring and abuse prevention. See the [BigDataCloud Privacy and Cookie Policy](https://www.bigdatacloud.com/privacy-and-cookie-policy).
+
 The library itself does not log or store coordinates on the device.
 
 ## Documentation
