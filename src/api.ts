@@ -29,5 +29,5 @@ export async function fetchReverseGeocode(
     const body = await res.text();
     throw new Error(`BigDataCloud API error ${res.status}: ${body}`);
   }
-  return res.json();
+  return res.json() as Promise<ReverseGeocodeResponse>;
 }
