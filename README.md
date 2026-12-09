@@ -12,7 +12,7 @@ Official React Native client for BigDataCloud's free reverse geocoding API.
 ## Installation
 
 ```bash
-npm install @bigdatacloudapi/react-native-client@1.0.1
+npm install @bigdatacloudapi/react-native-client@1.1.0
 ```
 
 With Expo (recommended):

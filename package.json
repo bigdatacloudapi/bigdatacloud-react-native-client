@@ -1,6 +1,6 @@
 {
   "name": "@bigdatacloudapi/react-native-client",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Official React Native client for BigDataCloud free reverse geocoding API. GPS-first with IP fallback, no API key required.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -21,7 +21,8 @@
     "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "verify:cjs": "node scripts/verify-cjs-requires.js"
   },
   "keywords": [
     "react-native",

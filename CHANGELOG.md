@@ -6,7 +6,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [1.0.1] - 2026-12-09
+## [1.1.0] - 2026-12-09
+
+### ⚠️ Peer Dependency Changes
+
+This release raises the minimum peer dependency versions. **npm 7+ will refuse to install this version** if your project uses older versions of these packages:
+
+- **React**: `>=17` → `>=18.0.0`
+- **React Native**: `>=0.68` → `>=0.76.0`
+- **expo-location** (optional): `>=14` → `>=17.0.0`
+
+If you cannot upgrade, stay on version 1.0.0.
 
 ### Fixed
 - **Package build**: Added `prepublishOnly` script to build the package before publishing. The 1.0.0 tarball was broken (contained only `src/` while `main` pointed to `dist/index.js`).
@@ -30,8 +40,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - **Package files**: Removed `src/` from published tarball (only `dist/` is needed).
-- **Build output**: Changed to CommonJS-only build for better React Native and Metro bundler compatibility.
-- **Peer dependencies**: Tightened to tested versions (React >=18, React Native >=0.76, expo-location >=17).
+- **Build output**: Changed to CommonJS-only build for better React Native and Metro bundler compatibility. Avoids bundler shims that break optional `require()` calls.
+- **Peer dependencies**: Raised to tested versions (React >=18, React Native >=0.76, expo-location >=17). This is a **breaking change** for projects on older versions.
 - **README**: Rewritten in Australian English with correct API documentation, Fair Use Policy requirements, and proper error handling examples.
 - **Tests**: Added comprehensive unit tests with recorded fixtures. Tests do not hit the live API.
 
